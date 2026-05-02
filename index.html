@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>For My Wife ❤️</title>
+
+<style>
+body{
+  margin:0;
+  overflow:hidden;
+  font-family:'Segoe UI', sans-serif;
+  background: linear-gradient(135deg,#ff758c,#ff7eb3);
+  color:white;
+}
+
+/* LOGIN */
+#login{
+  position:absolute;
+  top:50%;
+  left:50%;
+  transform:translate(-50%,-50%);
+  text-align:center;
+}
+
+input{
+  padding:12px;
+  border:none;
+  border-radius:25px;
+}
+
+button{
+  padding:12px 25px;
+  border:none;
+  border-radius:25px;
+  background:#ff4d6d;
+  color:white;
+  cursor:pointer;
+}
+
+/* MAIN */
+#main{
+  display:none;
+  height:100vh;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  text-align:center;
+}
+
+/* TEXT */
+#text{
+  font-size:28px;
+  max-width:80%;
+  animation:fade 1s ease;
+}
+
+@keyframes fade{
+  from{opacity:0; transform:translateY(20px);}
+  to{opacity:1;}
+}
+
+/* FALLING ITEMS */
+.item{
+  position:absolute;
+  font-size:20px;
+  animation:fall linear infinite;
+}
+
+@keyframes fall{
+  from{transform:translateY(-10vh);}
+  to{transform:translateY(110vh);}
+}
+</style>
+</head>
+
+<body>
+
+<!-- LOGIN -->
+<div id="login">
+  <h2>Enter Password 💖</h2>
+  <input type="password" id="pass">
+  <br><br>
+  <button onclick="check()">Enter</button>
+</div>
+
+<!-- MAIN -->
+<div id="main">
+  <div id="text"></div>
+</div>
+
+<script>
+let lines=[
+"You are really special to me ❤️",
+"Happy Birthday to my wife 💖",
+"I love you so much ❤️",
+"You are my happiness 😊",
+"My world feels complete with you 🌍",
+"Your smile is my favorite thing 😍",
+"I feel lucky to have you 💕",
+"You are my everything 💖",
+"Every moment with you is magical ✨",
+"You make my life beautiful 🌸",
+"I will always be with you 🤍",
+"You are my forever ♾️",
+"My heart belongs to you ❤️",
+"I can’t imagine life without you 💞",
+"You are my dream come true 🌙",
+"I promise to love you always 💕",
+"You are my strength 💪",
+"You are my peace 🕊️",
+"You are my love, my life ❤️",
+"Happy Birthday to my BOTKU MUWAH DADDYS GOOD GIRL🎂❤️"
+];
+
+let i=0;
+
+/* PASSWORD */
+function check(){
+  if(document.getElementById("pass").value==="TO MY WIFE"){
+    document.getElementById("login").style.display="none";
+    document.getElementById("main").style.display="flex";
+    showText();
+    createItems();
+  } else {
+    alert("Wrong password 😢");
+  }
+}
+
+/* TEXT LOOP */
+function showText(){
+  let t=document.getElementById("text");
+  t.innerText=lines[i];
+  t.style.animation="none";
+  void t.offsetWidth;
+  t.style.animation="fade 1s ease";
+
+  i++;
+  if(i<lines.length){
+    setTimeout(showText,3000);
+  }
+}
+
+/* FALLING HEARTS + CHOCOLATES */
+function createItems(){
+  setInterval(()=>{
+    let el=document.createElement("div");
+    el.className="item";
+    el.innerHTML=Math.random()>0.5?"💖":"🍫";
+    el.style.left=Math.random()*100+"vw";
+    el.style.animationDuration=(3+Math.random()*5)+"s";
+    document.body.appendChild(el);
+
+    setTimeout(()=>el.remove(),8000);
+  },300);
+}
+</script>
+
+</body>
+</html>
